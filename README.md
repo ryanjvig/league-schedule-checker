@@ -35,6 +35,8 @@ Python 3.10 or newer, standard library only.
   date it said it can't.
 - A team that must start inside a window of times (`team_times` with
   `strict: true`) always does.
+- A team that must host at its own fields (`home_fields` with
+  `strict: true`) only hosts there.
 - No team plays more often in a day than allowed (two for doubleheader
   leagues), has overlapping games, or plays with fewer rest days than the
   rule says.
@@ -61,6 +63,7 @@ Python 3.10 or newer, standard library only.
   "divisions": [{"name": "Open", "teams": ["Team 1", "Team 2", "Team 3", "Team 4"]}],
   "team_unavailable": {"Team 3": ["2027-03-20"]},
   "team_times": {"Team 2": {"earliest": "19:00", "strict": true}},
+  "home_fields": {"Team 1": {"fields": ["Field A"], "strict": false}},
   "rules": {"round_robin": 2, "min_days_between_games": 3, "game_minutes": 75,
             "max_games_per_day": 1, "doubleheaders": false},
   "locked_games": [{"date": "2027-04-10", "home": "Team 1", "away": "Team 2",

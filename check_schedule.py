@@ -63,6 +63,19 @@ def check(req, res):
             if t in must and not must[t][0] <= _minutes(g["time"]) <= must[t][1]:
                 problems.append(f"{t} must start between its earliest and latest times, but plays at {g['time']} on {g['date']}")
 
+    # Teams that must host at their own fields (home_fields with strict: true).
+    own = {}
+    for t, spec in (req.get("home_fields") or {}).items():
+        if spec.get("strict"):
+            fs = spec.get("fields") or []
+            own[t] = {fs} if isinstance(fs, str) else set(fs)
+    for g in games:
+        if g.get("played") or g.get("locked") or not g["field"]:
+            continue
+        if g["home"] in own and g["field"] not in own[g["home"]]:
+            problems.append(f"{g['home']} must host at {', '.join(sorted(own[g['home']]))}, "
+                            f"but hosts at {g['field']} on {g['date']}")
+
     seen = collections.Counter((g["date"], g["time"], g["field"]) for g in games if g["time"] and g["field"])
     problems += [f"slot used twice: {k}" for k, c in seen.items() if c > 1]
 

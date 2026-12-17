@@ -65,3 +65,13 @@ def test_strict_team_times():
     assert any("must start" in p and early in p for p in check_schedule.check(req, sched))
     req["team_times"] = {team: {"earliest": "23:00"}}  # a wish, not a rule
     assert check_schedule.check(req, sched) == []
+
+
+def test_strict_home_fields():
+    req, sched = load("request.json"), {"games": load("schedule.json")["games"]}
+    g = next(g for g in sched["games"] if not g.get("locked"))
+    other = "Field B" if g["field"] == "Field A" else "Field A"
+    req["home_fields"] = {g["home"]: {"fields": [other], "strict": True}}
+    assert any("must host at" in p and g["field"] in p for p in check_schedule.check(req, sched))
+    req["home_fields"] = {g["home"]: {"fields": [other]}}  # a wish, not a rule
+    assert check_schedule.check(req, sched) == []
