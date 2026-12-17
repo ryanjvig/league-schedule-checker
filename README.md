@@ -24,7 +24,7 @@ no problems found
 It exits with status 1 when it finds a problem, so it works in scripts and CI.
 Try `examples/broken_schedule.json` to see what a problem report looks like.
 
-Python 3.9 or newer, standard library only.
+Python 3.10 or newer, standard library only.
 
 ## What it checks
 
