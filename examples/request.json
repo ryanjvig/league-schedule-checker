@@ -1,0 +1,79 @@
+{
+  "name": "Rec soccer, 8 teams",
+  "season": {
+    "start": "2027-03-06",
+    "end": "2027-05-15",
+    "blackout_dates": [
+      "2027-04-03"
+    ]
+  },
+  "fields": [
+    {
+      "name": "Field A",
+      "weekly": [
+        {
+          "day": "Wed",
+          "times": [
+            "18:00",
+            "19:30"
+          ]
+        },
+        {
+          "day": "Sat",
+          "times": [
+            "09:00",
+            "10:30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Field B",
+      "weekly": [
+        {
+          "day": "Wed",
+          "times": [
+            "18:00",
+            "19:30"
+          ]
+        },
+        {
+          "day": "Sat",
+          "times": [
+            "09:00",
+            "10:30"
+          ]
+        }
+      ]
+    }
+  ],
+  "divisions": [
+    {
+      "name": "Open",
+      "teams": [
+        "Team 1",
+        "Team 2",
+        "Team 3",
+        "Team 4",
+        "Team 5",
+        "Team 6",
+        "Team 7",
+        "Team 8"
+      ]
+    }
+  ],
+  "team_unavailable": {
+    "Team 3": [
+      "2027-03-20"
+    ],
+    "Team 6": [
+      "2027-04-24",
+      "2027-04-28"
+    ]
+  },
+  "rules": {
+    "round_robin": 2,
+    "min_days_between_games": 3,
+    "game_minutes": 75
+  }
+}
