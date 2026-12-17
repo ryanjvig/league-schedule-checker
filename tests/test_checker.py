@@ -55,3 +55,13 @@ def test_sportspress_sample_layout():
     assert rows[0] == "Date,Time,Venue,Teams"
     assert len(rows) == 1 + 2 * len(load("schedule.json")["games"])
     assert all(r.startswith(",,,") for r in rows[2::2])
+
+
+def test_strict_team_times():
+    req, sched = load("request.json"), {"games": load("schedule.json")["games"]}
+    team = sched["games"][0]["home"]
+    early = min(g["time"] for g in sched["games"] if team in (g["home"], g["away"]))
+    req["team_times"] = {team: {"earliest": "23:00", "strict": True}}
+    assert any("must start" in p and early in p for p in check_schedule.check(req, sched))
+    req["team_times"] = {team: {"earliest": "23:00"}}  # a wish, not a rule
+    assert check_schedule.check(req, sched) == []

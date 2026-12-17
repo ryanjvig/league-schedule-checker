@@ -49,6 +49,20 @@ def check(req, res):
     division = {t: div["name"] for div in req["divisions"] for t in div["teams"]}
     unav = req.get("team_unavailable", {})
 
+    # Teams that must start inside a window of times (team_times with strict: true).
+    must = {}
+    for t, spec in (req.get("team_times") or {}).items():
+        if spec.get("strict"):
+            lo = _minutes(dt.time.fromisoformat(spec["earliest"]).strftime("%H:%M")) if spec.get("earliest") else 0
+            hi = _minutes(dt.time.fromisoformat(spec["latest"]).strftime("%H:%M")) if spec.get("latest") else 24 * 60
+            must[t] = (lo, hi)
+    for g in games:
+        if g.get("played") or g.get("locked") or not g["time"]:
+            continue
+        for t in (g["home"], g["away"]):
+            if t in must and not must[t][0] <= _minutes(g["time"]) <= must[t][1]:
+                problems.append(f"{t} must start between its earliest and latest times, but plays at {g['time']} on {g['date']}")
+
     seen = collections.Counter((g["date"], g["time"], g["field"]) for g in games if g["time"] and g["field"])
     problems += [f"slot used twice: {k}" for k, c in seen.items() if c > 1]
 
